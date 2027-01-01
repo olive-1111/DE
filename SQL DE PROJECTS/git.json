@@ -1,0 +1,22 @@
+
+Acer_Nitro@LAPTOP-BMOMGUAO MINGW64 ~
+$ git --version
+git version 2.52.0.windows.1
+
+Acer_Nitro@LAPTOP-BMOMGUAO MINGW64 ~
+$ git config --global user.name "Olive Helena"
+
+Acer_Nitro@LAPTOP-BMOMGUAO MINGW64 ~
+$ git config --global core.editor "nano"
+
+Acer_Nitro@LAPTOP-BMOMGUAO MINGW64 ~
+$ nano ~/.
+
+Acer_Nitro@LAPTOP-BMOMGUAO MINGW64 ~
+$ nano ~/. bash_profile
+
+Acer_Nitro@LAPTOP-BMOMGUAO MINGW64 ~
+$ vim ~/.bash_profile
+
+Acer_Nitro@LAPTOP-BMOMGUAO MINGW64 ~
+$ git config --list --show origin

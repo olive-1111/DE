@@ -1,0 +1,50 @@
+CREATE TABLE company_dim (
+    company_id INTEGER PRIMARY KEY,
+    company_name VARCHAR UNIQUE NOT NULL
+);
+
+CREATE TABLE skills_dim (
+    skill_id INTEGER PRIMARY KEY,
+    skill VARCHAR UNIQUE NOT NULL
+);
+
+CREATE TABLE job_postings_fact (
+    job_id INTEGER PRIMARY KEY,
+    company_id INTEGER,
+    job_title_short VARCHAR,
+    job_title VARCHAR,
+    job_location VARCHAR,
+    job_via VARCHAR,
+    job_schedule_type VARCHAR,
+    job_work_from_home BOOLEAN,
+    search_location VARCHAR,
+    job_posted_date TIMESTAMP,
+    job_no_degree_mention BOOLEAN,
+    job_health_insurance BOOLEAN,
+    job_country VARCHAR,
+    salary_rate VARCHAR,
+    salary_year_avg DOUBLE,
+    salary_hour_avg DOUBLE,
+    FOREIGN KEY (company_id) REFERENCES company_dim(company_id)
+);
+
+CREATE TABLE skills_job_dim (
+    skill_id INTEGER,
+    job_id INTEGER,
+    PRIMARY KEY (skill_id, job_id),
+    FOREIGN KEY (skill_id) REFERENCES skills_dim(skill_id),
+    FOREIGN KEY (job_id) REFERENCES job_postings_fact(job_id)
+);
+
+SHOW TABLES;
+┌───────────────────┐
+│       name        │
+│      varchar      │
+├───────────────────┤
+│ company_dim       │
+│ job_postings      │
+│ job_postings_fact │
+│ skills_dim        │
+│ skills_job_dim    │
+│ src_priority_jobs │
+└───────────────────┘
